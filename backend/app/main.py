@@ -44,9 +44,9 @@ async def lifespan(app: FastAPI):
     from app.services import sport_catalog
     sport_catalog.startup_check()
 
-    print(f"🚀 FitCoach API running — {settings.ENVIRONMENT}")
+    print(f"FitCoach API running - {settings.ENVIRONMENT}")
     yield
-    print("👋 FitCoach API shutting down")
+    print("FitCoach API shutting down")
 
 
 # ── App ────────────────────────────────────────────────────────────────────────
