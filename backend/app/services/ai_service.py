@@ -880,7 +880,6 @@ async def analyze_food_ai(food_description: str = "", image_base64: str | None =
     """
     import base64
     from collections import Counter
-    from app.services.food_detector import detect_foods
     from app.services.nutrition_service import get_food_nutrition, split_food_items, parse_food_item
 
     logger.info("Received image for nutrition analysis")
@@ -924,6 +923,14 @@ async def analyze_food_ai(food_description: str = "", image_base64: str | None =
             f.write(image_data)
 
         logger.info(f"Saved image to {image_path}")
+
+        # Imported lazily, only for photos: this pulls in torch/ultralytics, and
+        # typed-text analysis must keep working even where they can't load.
+        try:
+            from app.services.food_detector import detect_foods
+        except (ImportError, OSError) as e:
+            logger.error(f"Food detector unavailable: {e}")
+            return {"error": "Photo analysis isn't available on this server right now. Type the food instead."}
 
         # YOLO inference is CPU-bound/blocking — run off the event loop so it
         # doesn't stall every other request while it runs.
