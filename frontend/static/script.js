@@ -4,7 +4,7 @@
 // ================================================
 // Backend lives on Render (separate service) instead of same-origin Flask.
 const API = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-  ? "http://localhost:8000"
+  ? "http://localhost:8002"
   : "https://fitcoach-s8l1.onrender.com";
 window.API = API;
 let authToken    = localStorage.getItem("fc_token") || null;
